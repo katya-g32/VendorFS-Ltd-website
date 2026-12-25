@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, intial-scale=1.0">
+    <title>VendorFS Website</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://kit.fontawesome.com/0995fb407c.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;700&display=swap" rel="stylsheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!--Navbar Section-->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <a href="/index.html" id="navbar__logo">VendorFS</a>
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="navbar__menu">
+                <li class="navbar__item">
+                    <a href="/AboutUs.html" class="navbar__links"> About Us </a>
+                </li>
+                <li class="navbar__item">
+                    <div class="dropdown">
+                        <a href="/solutions.html" class="navbar__links"> Solutions </a>
+                        <div class="dropdown-content">
+                            <a href="/value.html">Value For You</a>
+                            <a href="/eco-system.html">Eco-System</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="navbar__item">
+                    <a href="/products.html" class="navbar__links"> Products </a>
+                </li>
+                <li class="navbar__item">
+                    <a href="/News.html" class="navbar__links"> News and Events </a>
+                </li>
+                <li class="navbar__item">
+                    <a href="/ContactUs.html" class="navbar__links"> Contact Us </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+
+
+    <div class="container">
+        <h1>Search Articles</h1>
+        <form id="searchForm">
+            <input type="text" id="query" placeholder="Enter keywords..." required>
+            <button type="submit">Search</button>
+        </form>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        document.getElementById("searchForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const query = document.getElementById("query").value;
+            const formData = new FormData();
+            formData.append("query", query);
+
+            const res = await fetch("/search", {
+                method: "POST",
+                body: formData
+            });
+
+            const results = await res.json();
+            const resultsDiv = document.getElementById("results");
+            resultsDiv.innerHTML = "";
+
+            if (results.length === 0) {
+                resultsDiv.innerHTML = "<p>No articles found.</p>";
+            } else {
+                results.forEach(r => {
+                    resultsDiv.innerHTML += `<p><strong>${r.site}:</strong> <a href="${r.url}" target="_blank">${r.title}</a></p>`;
+                });
+            }
+        });
+    </script>
+
+
+
+<!-- Footer Section-->
+<div class="footer__container">
+    <div class="footer__links">
+        <div class="footer__link--wrapper">
+            <div class="footer__link--items">
+                <h2>About Us</h2>
+                <a href="/AboutUs.html">Why VendorFS Ltd.</a>
+                <a href="/AboutUs.html">Advantages of Vendors</a>
+                <a href="/AboutUs.html">What Is Offered</a>
+            </div>
+            <div class="footer__link--items">
+                <h2>Contact Us</h2>
+                <a href="/">Contacts</a>
+            </div>
+        </div>
+        <div class="footer__link--wrapper">
+            <div class="footer__link--items">
+                <h2>News & Events</h2>
+                <a href="/">Past Events</a>
+                <a href="/">Current Events</a>
+                <a href="/">Future Events</a>
+            </div>
+            <div class="footer__link--items">
+                <h2> Social Media</h2>
+                <a href="/">Facebook</a>
+                <a href="/">Linkedin</a>
+            </div>
+        </div>
+    </div>
+    <div class="social__media">
+        <div class="social__media--wrap">
+            <div class="footer__logo">
+                <a href="/" id="footer__logo">VendorFS</a>
+            </div>
+            <p class="website__rights">© VendorFS 2013. All rights reversed</p>
+            <div class="social__icons">
+                <a href="/" class="social__icon--link" target="_blank">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="/" class="social__icon--link" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
